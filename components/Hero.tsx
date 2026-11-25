@@ -138,7 +138,7 @@ export default function Hero() {
           {/* Main Hero Narrative */}
           <div className="lg:col-span-7 space-y-4">
             <div className={`space-y-1.5 hero-cascade-1 ${heroReady ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"}`}>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-zinc-950 leading-[1.1]">
+              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-zinc-950 leading-[1.1]">
                 Alif Apriansyah.
               </h1>
 
@@ -254,7 +254,7 @@ export default function Hero() {
               {/* Lanyard Fabric Ribbon: Menggantung lurus dari batas paling atas layar / navbar */}
               <div
                 aria-hidden="true"
-                className="absolute bottom-full left-1/2 -translate-x-1/2 w-6 h-[900px] bg-zinc-950 border-x border-zinc-800 shadow-sm flex items-center justify-center overflow-hidden pointer-events-none z-20"
+                className="absolute bottom-full left-1/2 -translate-x-1/2 w-6 h-[900px] bg-zinc-950 border-x border-zinc-800 shadow-sm hidden lg:flex items-center justify-center overflow-hidden pointer-events-none z-20"
               >
                 <div className="absolute inset-y-0 left-0.5 w-[1px] border-r border-dashed border-zinc-600/40" />
                 <div className="absolute inset-y-0 right-0.5 w-[1px] border-l border-dashed border-zinc-600/40" />
