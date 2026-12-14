@@ -51,9 +51,13 @@ export default function RootLayout({
   return (
     <html
       lang="id"
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-white text-zinc-950 font-sans selection:bg-zinc-200 selection:text-black overflow-x-clip">
+      <body
+        suppressHydrationWarning
+        className="min-h-full flex flex-col bg-white text-zinc-950 font-sans selection:bg-zinc-200 selection:text-black overflow-x-clip"
+      >
         <SmoothScroll>
           {children}
         </SmoothScroll>
