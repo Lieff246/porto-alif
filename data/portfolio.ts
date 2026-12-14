@@ -320,6 +320,33 @@ export const projects: Project[] = [
       database: "Tidak ada database — aset lokal di dalam APK",
     },
   },
+  {
+    id: "wakedai-kasir",
+    title: "Wakedai Coffe: Aplikasi Kasir (POS)",
+    tagline: "Aplikasi Kasir Single-File dengan Sinkronisasi Cloud Realtime",
+    category: "Web",
+    role: "Developer — Integrasi Firebase Firestore (Tugas Kelompok Komputerisasi Akuntansi)",
+    period: "2026",
+    featured: false,
+    image: "/images/wakedai-kasir.png",
+    description: "Aplikasi kasir untuk kedai kopi Wakedai Coffe di Majene: pencatatan penjualan dan pengeluaran dengan sinkronisasi realtime antar perangkat lewat Firebase Firestore.",
+    fullDescription: "Aplikasi kasir untuk bisnis kopi sungguhan, Wakedai Coffe di Majene, yang saya sambungkan ke Firebase Firestore. Awalnya data hanya tersimpan di localStorage satu perangkat; setelah integrasi, penjualan, pengeluaran, dan pengaturan tersimpan di Firestore dan tersinkron realtime antara HP dan laptop, dengan kata sandi kasir bersama dan fallback localStorage saat offline.",
+    tags: ["HTML5", "JavaScript", "Firebase Firestore", "Realtime Sync", "GitHub Pages"],
+    githubUrl: "https://github.com/Lieff246/wakedai-kasir",
+    liveUrl: "https://lieff246.github.io/wakedai-kasir/",
+    highlights: [
+      "Sinkronisasi realtime antar perangkat: penjualan yang dicatat di HP langsung muncul di laptop tanpa refresh",
+      "Pencatatan penjualan (Take Away & Dine-in dengan nomor meja) dan pengeluaran, lengkap dengan laporan harian, mingguan, dan bulanan",
+      "Login kasir dengan kata sandi bersama (hash SHA-256 + salt) yang tersimpan di Firestore, berlaku untuk semua perangkat",
+      "Menu 44 item kopi dan non-kopi dengan varian, serta export laporan",
+      "Fallback otomatis ke localStorage saat Firebase tidak terjangkau, jadi kasir tetap bisa jalan offline",
+    ],
+    techDetails: {
+      frontend: "HTML5, CSS3, JavaScript (single file), Firebase JS SDK 11",
+      backend: "Firebase Firestore — setDoc / onSnapshot, tanpa backend sendiri",
+      database: "Cloud Firestore (collections: sales, expenses, config)",
+    },
+  },
 ];
 
 
