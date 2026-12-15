@@ -612,9 +612,6 @@ export default function Hero() {
                       <span className="bg-zinc-950/75 px-2 py-0.5 rounded border border-white/15">
                         Tadulako Univ
                       </span>
-                      <span className="bg-zinc-950/75 px-2 py-0.5 rounded border border-white/15 text-amber-300">
-                        {isDraggingCard ? "Lepaskan" : "Tarik / Klik"}
-                      </span>
                     </div>
                   </div>
 
