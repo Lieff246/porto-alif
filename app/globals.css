@@ -218,3 +218,65 @@ body.is-preloading [data-cursor-spotlight] {
   transform-origin: center center;
 }
 
+
+/* Directional entrance for Experience Detail Stage */
+@keyframes expStageDown {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes expStageUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -12px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.exp-stage-enter-down {
+  animation: expStageDown 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.exp-stage-enter-up {
+  animation: expStageUp 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exp-stage-enter-down,
+  .exp-stage-enter-up {
+    animation: none;
+  }
+}
+
+/* Tactile left-to-right duration wave sweep when clicking a milestone */
+@keyframes heatmapSpanWave {
+  0% {
+    transform: scale(1);
+  }
+  42% {
+    transform: scale(1.28);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.heatmap-span-wave {
+  animation: heatmapSpanWave 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heatmap-span-wave {
+    animation: none;
+  }
+}

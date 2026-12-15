@@ -1,3 +1,16 @@
+export interface ProjectGalleryItem {
+  src: string;
+  caption?: string;
+  fit?: "cover" | "contain";
+}
+
+export interface ProjectQrCode {
+  image: string;
+  label: string;
+  description?: string;
+  url?: string;
+}
+
 export interface Project {
   id: string;
   title: string;
@@ -5,7 +18,12 @@ export interface Project {
   category: "Web" | "Backend" | "Mobile" | "AI" | "Game" | string;
   role: string;
   period: string;
+  startDate?: string; // Format YYYY-MM-DD
+  endDate?: string; // Format YYYY-MM-DD
   image?: string;
+  imageFit?: "cover" | "contain";
+  gallery?: ProjectGalleryItem[];
+  qrCode?: ProjectQrCode;
   description: string;
   fullDescription: string;
   tags: string[];
@@ -27,6 +45,8 @@ export interface Experience {
   role: string;
   organization: string;
   period: string;
+  startDate?: string; // Format YYYY-MM-DD
+  endDate?: string; // Format YYYY-MM-DD
   badge: string;
   category: "Leadership" | "Mentoring" | "Academic" | "Competition" | "Internship" | "Training" | string;
   description: string;

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { Project } from "@/types/portfolio";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Images, QrCode } from "lucide-react";
 import { GithubIcon } from "@/components/Icons";
 import Magnetic from "@/components/Magnetic";
 
@@ -45,7 +45,9 @@ export default function ProjectCard({ project, onOpenModal, featured = false }: 
         {project.image ? (
           <div
             onClick={() => onOpenModal(project)}
-            className={`relative w-full bg-zinc-100 overflow-hidden cursor-pointer border-b border-zinc-100 ${
+            className={`relative w-full overflow-hidden cursor-pointer border-b border-zinc-100 ${
+              project.imageFit === "contain" ? "bg-zinc-100/90 technical-grid-bg" : "bg-zinc-100"
+            } ${
               featured ? "h-64 sm:h-80 md:h-96" : "h-56 sm:h-64"
             }`}
           >
@@ -54,14 +56,18 @@ export default function ProjectCard({ project, onOpenModal, featured = false }: 
               alt={project.title}
               fill
               sizes={featured ? "(max-width: 768px) 100vw, 1200px" : "(max-width: 768px) 100vw, 600px"}
-              className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+              className={`transition-transform duration-500 ease-out group-hover:scale-[1.03] ${
+                project.imageFit === "contain"
+                  ? "object-contain p-3"
+                  : "object-cover object-center"
+              }`}
             />
 
             {/* Subtle Gradient Overlay */}
             <div className="absolute inset-0 bg-gradient-to-t from-white/90 via-transparent to-black/20 opacity-80 group-hover:opacity-50 transition-opacity duration-300 pointer-events-none" />
 
             {/* Top Category Badge */}
-            <div className="absolute top-4 left-4 flex items-center gap-2 z-20 pointer-events-none">
+            <div className="absolute top-4 left-4 flex flex-wrap items-center gap-2 z-20 pointer-events-none">
               <span className="text-[11px] font-mono font-bold px-3 py-1 rounded-full bg-zinc-950/90 backdrop-blur-md text-white shadow-xs">
                 {project.category}
               </span>
@@ -69,6 +75,18 @@ export default function ProjectCard({ project, onOpenModal, featured = false }: 
                 <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-medium px-2.5 py-1 rounded-full bg-zinc-900/90 backdrop-blur-md text-zinc-100 border border-zinc-700/60 shadow-xs">
                   <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
                   <span>Dapat Dibuka</span>
+                </span>
+              )}
+              {project.gallery && project.gallery.length > 1 && (
+                <span className="inline-flex items-center gap-1 text-[10px] font-mono font-semibold px-2 py-1 rounded-full bg-white/90 backdrop-blur-md text-zinc-800 border border-zinc-200/80 shadow-xs">
+                  <Images className="w-3 h-3" />
+                  <span>{project.gallery.length} Foto</span>
+                </span>
+              )}
+              {project.qrCode && (
+                <span className="inline-flex items-center gap-1 text-[10px] font-mono font-semibold px-2 py-1 rounded-full bg-white/90 backdrop-blur-md text-zinc-800 border border-zinc-200/80 shadow-xs">
+                  <QrCode className="w-3 h-3" />
+                  <span>QR</span>
                 </span>
               )}
             </div>
