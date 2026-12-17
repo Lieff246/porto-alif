@@ -419,7 +419,7 @@ export const experiences: Experience[] = [
       "Membantu peserta membuat tugas submission dari mentor."
     ],
     tags: ["Golang", "PostgreSQL", "JWT", "API Development", "Mentoring"],
-    image: "/images/pk.jpeg",
+    image: "/images/submissionbe26.png",
     imageCaption: "Dokumentasi Mentoring Backend Hammercode",
   },
   {
