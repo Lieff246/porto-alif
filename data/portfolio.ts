@@ -384,30 +384,10 @@ export const projects: Project[] = [
 
 export const experiences: Experience[] = [
   {
-    id: "magang-dispen",
-    role: "Fullstack Web & WebGIS Developer (Intern)",
-    organization: "Dinas Pendidikan Provinsi Sulawesi Tengah",
-    period: "27 Jul - 27 Nov 2026",
-    startDate: "2026-07-27",
-    endDate: "2026-11-27",
-    badge: "Government Internship",
-    category: "Internship",
-    description: "Melaksanakan magang kedinasan di Dinas Pendidikan Provinsi Sulawesi Tengah untuk merancang dan membangun sistem informasi geospasial (WebGIS) pemetaan profiling sekolah terintegrasi se-Provinsi Sulawesi Tengah.",
-    achievements: [
-      "Membangun arsitektur terpisah antara backend Laravel REST API dan antarmuka web interaktif React + TypeScript",
-      "Mengintegrasikan visualisasi peta Leaflet dengan clustering ribuan titik sekolah dan batas wilayah 6 cabang dinas",
-      "Menerapkan sistem autentikasi dan manajemen hak akses multi-role (Admin Provinsi, Cabang Dinas, Sekolah) dengan Spatie & Sanctum",
-      "Membangun profiling data sekolah se-Sulawesi Tengah untuk rekapitulasi fasilitas dan akreditasi sekolah"
-    ],
-    tags: ["Laravel", "React", "TypeScript", "WebGIS & Leaflet", "GeoJSON", "MySQL", "Experience"],
-    image: "/images/dispen.png",
-    imageCaption: "Dokumentasi saat magang di Dinas Pendidikan Provinsi Sulawesi Tengah",
-  },
-  {
     id: "mentor-be",
     role: "Mentor Backend Hammercode",
     organization: "Hammercode",
-    period: "Sep 2026 - Sekarang",
+    period: "September 2026 - Desember 2026",
     startDate: "2026-09-01",
     endDate: "2026-12-15",
     badge: "Teaching, Mentoring",
@@ -415,7 +395,7 @@ export const experiences: Experience[] = [
     description: "Memberikan bimbingan kepada peserta program bootcamps mengenai pemrograman backend dengan bahasa Golang.",
     achievements: [
       "Mengajar fundamental backend programming dengan fokus pada bahasa Golang, mencakup sintaksis dasar, struktur kontrol, dan best practice.",
-      "Membimbing peserta melewati project akhir berupa RESTful API menggunakan Gin Framework dengan database, termasuk desain skema relasional, autentikasi JWT, dan implementasi endpoint CRUD.",
+      "Membimbing peserta melewati project akhir berupa RESTful API menggunakan Chi Router dengan database, termasuk desain skema relasional, autentikasi JWT, dan implementasi endpoint CRUD.",
       "Membantu peserta membuat tugas submission dari mentor."
     ],
     tags: ["Golang", "PostgreSQL", "JWT", "API Development", "Mentoring"],
@@ -440,6 +420,26 @@ export const experiences: Experience[] = [
     tags: ["Academic Mentoring", "Event Organizing", "Informatics Community"],
     image: "/images/pk.jpeg",
     imageCaption: "Dokumentasi Penalaran Mingguan",
+  },
+  {
+    id: "magang-dispen",
+    role: "Fullstack Web & WebGIS Developer (Intern)",
+    organization: "Dinas Pendidikan Provinsi Sulawesi Tengah",
+    period: "27 Jul - 27 Nov 2026",
+    startDate: "2026-07-27",
+    endDate: "2026-11-27",
+    badge: "Government Internship",
+    category: "Internship",
+    description: "Melaksanakan magang kedinasan di Dinas Pendidikan Provinsi Sulawesi Tengah untuk merancang dan membangun sistem informasi geospasial (WebGIS) pemetaan profiling sekolah terintegrasi se-Provinsi Sulawesi Tengah.",
+    achievements: [
+      "Membangun arsitektur terpisah antara backend Laravel REST API dan antarmuka web interaktif React + TypeScript",
+      "Mengintegrasikan visualisasi peta Leaflet dengan clustering ribuan titik sekolah dan batas wilayah 6 cabang dinas",
+      "Menerapkan sistem autentikasi dan manajemen hak akses multi-role (Admin Provinsi, Cabang Dinas, Sekolah) dengan Spatie & Sanctum",
+      "Membangun profiling data sekolah se-Sulawesi Tengah untuk rekapitulasi fasilitas dan akreditasi sekolah"
+    ],
+    tags: ["Laravel", "React", "TypeScript", "WebGIS & Leaflet", "GeoJSON", "MySQL", "Experience"],
+    image: "/images/dispen.png",
+    imageCaption: "Dokumentasi saat magang di Dinas Pendidikan Provinsi Sulawesi Tengah",
   },
   {
     id: "lidm-2026-safe",
