@@ -93,10 +93,35 @@ const REAL_DATE_RANGES: Record<
   "peserta-pt-soyuz": { start: "2024-12-01", end: "2025-06-30", period: "Des 2024 - Jun 2025" },
 };
 
-function makeShortTitle(raw: string): string {
-  const base = raw.split(":")[0].split("·")[0].split("(")[0].trim();
-  if (base.length <= 26) return base;
-  return `${base.slice(0, 25).trim()}...`;
+// Concise, natural Indonesian short labels so pills never truncate awkwardly mid-word
+const SHORT_LABELS: Record<string, string> = {
+  "disdik-pemetaan": "Portal Pemetaan Disdik",
+  ewastehub: "E-Waste Hub",
+  "sifokus-iot": "SIFOKUS IoT",
+  "smartstudy-ai": "SmartStudy AI",
+  "go-notes-api": "Go Notes API",
+  "moviex-flutter": "MOVIEX Flutter",
+  "distroku-ecommerce": "DistroKu Mobile",
+  "kuliner-nusantara": "Kuliner Nusantara",
+  "nongkis-palu": "NONGKIS Palu",
+  "safe-game-lidm": "S.A.F.E Roblox",
+  "roa-ar": "ROA-AR",
+  "wakedai-kasir": "Wakedai Coffe POS",
+  "magang-dispen": "Magang Disdik Sulteng",
+  "mentor-be": "Mentor Backend Hammercode",
+  "hmti-penalaran": "PJ Penalaran HMTI Untad",
+  "lidm-2026-safe": "Tim LIDM 2026",
+  "asisten-lab": "Asisten Lab Komputer",
+  "mentor-pt": "Mentor Web PT Orion",
+  "hammercode-backend": "Kelas Backend Hammercode",
+  "lead-lidm": "Ketua Tim SIFOKUS",
+  "peserta-pt-soyuz": "Peserta PT Batch Soyuz",
+};
+
+function getShortLabel(id: string, fallback: string): string {
+  if (SHORT_LABELS[id]) return SHORT_LABELS[id];
+  const base = fallback.split(":")[0].split("·")[0].split("(")[0].trim();
+  return base.length <= 26 ? base : `${base.slice(0, 25).trim()}...`;
 }
 
 function formatIndoDate(iso: string): string {
@@ -273,7 +298,7 @@ export default function ActivityHeatmap() {
       return {
         id: `proj-${p.id}`,
         title: p.title,
-        shortTitle: makeShortTitle(p.title),
+        shortTitle: getShortLabel(p.id, p.title),
         subtitle: p.role,
         summary: p.description,
         kind: "project",
@@ -291,7 +316,7 @@ export default function ActivityHeatmap() {
       return {
         id: `exp-${e.id}`,
         title: e.role,
-        shortTitle: makeShortTitle(e.role),
+        shortTitle: getShortLabel(e.id, e.role),
         subtitle: e.organization,
         summary: e.description,
         kind: "experience",
@@ -355,7 +380,6 @@ export default function ActivityHeatmap() {
     }
   }, []);
 
-  // Triggered strictly on CLICK: launches left-to-right tactile wave sweep across the milestone's real date span
   const handleSelectAndSweep = useCallback(
     (milestone: MilestoneItem, allowToggleOff = false) => {
       setInspectedDay(null);
@@ -416,7 +440,7 @@ export default function ActivityHeatmap() {
         className="py-16 sm:py-24 border-t border-zinc-200/90 bg-zinc-50/50"
       >
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-zinc-950">
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-zinc-950">
             Peta Karya &amp; Milestone
           </h2>
           <p className="text-sm text-zinc-600 mt-3">
@@ -436,26 +460,18 @@ export default function ActivityHeatmap() {
       className="py-16 sm:py-24 border-t border-zinc-200/90 bg-zinc-50/50 relative"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        {/* Section Header */}
+        {/* Clean Editorial Header (refined weight, human copy, zero mono prose) */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-zinc-200 pb-6 mb-8">
           <div>
-            <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-zinc-950">
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-zinc-950">
               Peta Karya &amp; Milestone
             </h2>
-            <p className="text-zinc-600 text-xs sm:text-sm mt-1.5 max-w-2xl leading-relaxed">
-              Kalender aktivitas nyata berdasarkan rentang waktu proyek, magang, mentoring, dan kompetisi. Tekan kotak{" "}
-              <span className="inline-flex items-center gap-1 font-mono font-semibold text-amber-800">
-                <span
-                  aria-hidden="true"
-                  className="inline-block w-2.5 h-2.5 rounded-[2px] bg-amber-400 border border-amber-600/50"
-                />
-                kuning milestone
-              </span>{" "}
-              atau tombol di bawah untuk memicu gelombang sorotan durasinya di kalender.
+            <p className="text-zinc-600 text-sm sm:text-[15px] mt-2 max-w-xl leading-relaxed">
+              Sebaran proyek, magang, mentoring, dan kompetisi dari 2024 sampai 2026. Klik titik kuning atau daftar di bawah untuk menyorot durasinya.
             </p>
           </div>
 
-          {/* Year Selector Tabs */}
+          {/* Year Selector Tabs (mono strictly for 4-digit year numbers) */}
           <div
             role="tablist"
             aria-label="Pilih tahun kalender karya"
@@ -475,7 +491,7 @@ export default function ActivityHeatmap() {
                     setSpotlightId(null);
                     setInspectedDay(null);
                   }}
-                  className={`min-h-[44px] px-4 py-2 rounded-xl border text-xs font-mono font-bold transition-all active:scale-95 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 focus-visible:ring-offset-2 ${
+                  className={`min-h-[44px] px-4 py-2 rounded-xl border text-xs font-mono font-medium tabular-nums transition-all active:scale-95 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 focus-visible:ring-offset-2 ${
                     isActive
                       ? "bg-zinc-950 text-white border-zinc-950"
                       : "bg-white text-zinc-700 border-zinc-200 hover:border-zinc-400 hover:text-zinc-950"
@@ -488,44 +504,35 @@ export default function ActivityHeatmap() {
           </div>
         </div>
 
-        {/* Main Interactive Calendar Card */}
+        {/* Main Interactive Calendar Surface */}
         <div className="rounded-2xl bg-white border border-zinc-200/90 overflow-hidden">
-          {/* Top Real Summary Strip + Quick Step Controls */}
-          <div className="grid grid-cols-1 sm:grid-cols-12 divide-y sm:divide-y-0 sm:divide-x divide-zinc-200 border-b border-zinc-200 bg-zinc-50/50">
-            <div className="sm:col-span-3 p-4 sm:px-6">
-              <span className="text-[11px] font-mono uppercase text-zinc-600 block">
-                Proyek Aktif {selectedYear}
+          {/* Calm Editorial Summary Bar (sentence-case sans labels, clean tabular numbers) */}
+          <div className="grid grid-cols-1 sm:grid-cols-12 divide-y sm:divide-y-0 sm:divide-x divide-zinc-200 border-b border-zinc-200 bg-zinc-50/40">
+            <div className="sm:col-span-3 px-5 py-4 sm:px-6">
+              <span className="text-xs font-medium text-zinc-600 block">
+                Proyek di {selectedYear}
               </span>
-              <p className="text-xl sm:text-2xl font-black text-zinc-950 mt-0.5 tabular-nums">
+              <p className="text-2xl font-bold tracking-tight text-zinc-950 mt-1 tabular-nums">
                 <CountUp key={`p-${selectedYear}`} value={yearProjectCount} />
-                <span className="text-xs font-mono font-medium text-zinc-600 ml-1.5">
-                  proyek
-                </span>
               </p>
             </div>
-            <div className="sm:col-span-3 p-4 sm:px-6">
-              <span className="text-[11px] font-mono uppercase text-zinc-600 block">
-                Peran Aktif {selectedYear}
+            <div className="sm:col-span-3 px-5 py-4 sm:px-6">
+              <span className="text-xs font-medium text-zinc-600 block">
+                Pengalaman di {selectedYear}
               </span>
-              <p className="text-xl sm:text-2xl font-black text-zinc-950 mt-0.5 tabular-nums">
+              <p className="text-2xl font-bold tracking-tight text-zinc-950 mt-1 tabular-nums">
                 <CountUp key={`e-${selectedYear}`} value={yearExperienceCount} />
-                <span className="text-xs font-mono font-medium text-zinc-600 ml-1.5">
-                  pengalaman
-                </span>
               </p>
             </div>
-            <div className="sm:col-span-3 p-4 sm:px-6">
-              <span className="text-[11px] font-mono uppercase text-zinc-600 block">
-                Total Rekam Jejak
+            <div className="sm:col-span-3 px-5 py-4 sm:px-6">
+              <span className="text-xs font-medium text-zinc-600 block">
+                Total catatan
               </span>
-              <p className="text-xl sm:text-2xl font-black text-zinc-950 mt-0.5 tabular-nums">
+              <p className="text-2xl font-bold tracking-tight text-zinc-950 mt-1 tabular-nums">
                 <CountUp value={allMilestones.length} />
-                <span className="text-xs font-mono font-medium text-zinc-600 ml-1.5">
-                  tonggak
-                </span>
               </p>
             </div>
-            <div className="sm:col-span-3 p-4 sm:px-6 flex items-center justify-between gap-2">
+            <div className="sm:col-span-3 px-5 py-4 sm:px-6 flex items-center justify-between gap-2">
               <span className="text-xs font-mono text-zinc-600 tabular-nums">
                 {yearMilestones.length > 0
                   ? `${String(activeIndex + 1).padStart(2, "0")} / ${String(
@@ -556,29 +563,29 @@ export default function ActivityHeatmap() {
             </div>
           </div>
 
-          {/* Real-Date Monochrome Calendar (click-triggered kinetic wave spotlight, zero scrollbars or clipping) */}
+          {/* Calendar Grid Section */}
           <div
             role="region"
             aria-label={`Kalender karya tahun ${selectedYear}. Tekan kotak milestone atau tombol panah kiri dan kanan untuk menyorot durasinya.`}
             onKeyDown={handleGridKeyDown}
             className="p-5 sm:p-6"
           >
-            {/* Slim pinned banner above calendar when a milestone is clicked (never clips or covers grid cells) */}
+            {/* Slim pinned banner above calendar when a milestone is clicked */}
             {spotlightMilestone && spotlightAnchorCoord && (
               <div
                 key={`callout-${spotlightMilestone.id}-${waveTick}`}
-                className="mb-3 flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-zinc-950 text-white text-xs animate-filter-card"
+                className="mb-3.5 flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-xl bg-zinc-950 text-white text-xs animate-filter-card"
               >
-                <div className="flex flex-wrap items-center gap-2 min-w-0">
+                <div className="flex flex-wrap items-center gap-2.5 min-w-0">
                   <span
                     aria-hidden="true"
                     className="w-2 h-2 rounded-[2px] bg-amber-400 shrink-0"
                   />
-                  <span className="font-mono text-[11px] text-amber-400 font-semibold shrink-0">
-                    {spotlightMilestone.period}
-                  </span>
-                  <span className="font-bold truncate">
+                  <span className="font-semibold text-white truncate">
                     {spotlightMilestone.title}
+                  </span>
+                  <span className="text-zinc-300 font-mono text-[11px] tabular-nums shrink-0">
+                    {spotlightMilestone.period}
                   </span>
                 </div>
 
@@ -586,12 +593,12 @@ export default function ActivityHeatmap() {
                   <button
                     type="button"
                     onClick={() => handleOpenMilestoneAction(spotlightMilestone)}
-                    className="inline-flex items-center gap-1 text-[11px] font-mono font-semibold text-amber-400 hover:text-amber-300 cursor-pointer focus-visible:outline-none focus-visible:underline"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-amber-400 hover:text-amber-300 cursor-pointer focus-visible:outline-none focus-visible:underline"
                   >
                     <span>
                       {spotlightMilestone.kind === "project"
-                        ? "Buka modal"
-                        : "Putar dial"}
+                        ? "Buka proyek"
+                        : "Lihat di pengalaman"}
                     </span>
                     <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                   </button>
@@ -609,9 +616,9 @@ export default function ActivityHeatmap() {
 
             <div className="overflow-x-auto md:overflow-visible pb-2">
               <div className="min-w-[680px] md:min-w-0 relative">
-                {/* Real Calendar-Aligned Month Labels */}
+                {/* Clean Sans Month Labels */}
                 <div
-                  className="grid gap-[3px] text-[11px] font-mono text-zinc-600 mb-2.5"
+                  className="grid gap-[3px] text-[11px] font-medium text-zinc-600 mb-2.5"
                   style={{
                     gridTemplateColumns: `repeat(${totalWeeks}, minmax(0, 1fr))`,
                   }}
@@ -633,7 +640,6 @@ export default function ActivityHeatmap() {
                     gridTemplateColumns: `repeat(${totalWeeks}, minmax(0, 1fr))`,
                   }}
                 >
-
                   {weeks.map((col, wIdx) => (
                     <div key={wIdx} className="grid grid-rows-7 gap-[3px]">
                       {col.map((cell) => {
@@ -659,7 +665,6 @@ export default function ActivityHeatmap() {
                           : false;
                         const isDimmed = Boolean(spotlightMilestone && !inSpotlightSpan);
 
-                        // Staggered left-to-right kinetic sweep delay across the clicked milestone's exact duration
                         const sweepDelayMs =
                           inSpotlightSpan && spotlightBounds
                             ? Math.min((cell.w - spotlightBounds.minW) * 16, 420)
@@ -731,50 +736,50 @@ export default function ActivityHeatmap() {
               </div>
             </div>
 
-            {/* Live Click Readout & Monochrome Legend */}
-            <div className="mt-4 pt-3 border-t border-zinc-100 flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-zinc-600">
+            {/* Clean Sans Footer Readout & Legend */}
+            <div className="mt-4 pt-3.5 border-t border-zinc-100 flex flex-wrap items-center justify-between gap-3 text-xs text-zinc-600">
               <div aria-live="polite" className="flex flex-wrap items-center gap-2">
                 {spotlightMilestone ? (
                   <>
                     <span>
-                      Sorotan durasi:{" "}
-                      <strong className="text-zinc-950">
+                      Durasi aktif:{" "}
+                      <strong className="font-semibold text-zinc-950">
                         {spotlightMilestone.shortTitle}
                       </strong>{" "}
-                      ({spotlightMilestone.period})
+                      <span className="font-mono text-[11px] tabular-nums">
+                        ({spotlightMilestone.period})
+                      </span>
                     </span>
                     <button
                       type="button"
                       onClick={() => setSpotlightId(null)}
-                      className="text-[11px] underline underline-offset-4 text-zinc-700 hover:text-zinc-950 cursor-pointer"
+                      className="text-xs font-medium underline underline-offset-4 text-zinc-700 hover:text-zinc-950 cursor-pointer"
                     >
-                      Reset tampilan
+                      Reset
                     </button>
                   </>
                 ) : inspectedDay ? (
                   <span>
-                    <strong className="text-zinc-950">
+                    <strong className="font-semibold text-zinc-950">
                       {formatIndoDate(inspectedDay.date)}
                     </strong>
                     :{" "}
                     {inspectedDay.activeCount > 0
                       ? `${inspectedDay.activeCount} karya & peran berjalan bersamaan`
-                      : "tidak ada proyek terjadwal"}
+                      : "tidak ada jadwal tercatat"}
                   </span>
                 ) : (
-                  <span>
-                    Tekan kotak kuning atau tombol di bawah untuk memicu gelombang durasi
-                  </span>
+                  <span>Klik titik kuning atau item di bawah untuk menyorot durasi.</span>
                 )}
               </div>
 
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-wrap items-center gap-4">
                 <div className="flex items-center gap-1.5">
                   <span
                     aria-hidden="true"
                     className="w-3 h-3 rounded-[2px] bg-amber-400 border border-amber-600/50 inline-block"
                   />
-                  <span>Titik Mulai</span>
+                  <span>Titik mulai</span>
                 </div>
                 <div className="flex items-center gap-1">
                   <span className="mr-1">Kepadatan</span>
@@ -790,35 +795,37 @@ export default function ActivityHeatmap() {
             </div>
           </div>
 
-          {/* Live Milestone Inspector & Click-Only 44px Milestone Buttons */}
+          {/* Editorial Milestone Inspector & Clean Un-Truncated Selector List */}
           {activeMilestone && (
             <div className="border-t border-zinc-200 bg-zinc-50/70 p-5 sm:p-6 space-y-5">
               <div
                 key={activeMilestone.id}
                 aria-live="polite"
-                className="flex flex-col md:flex-row md:items-start justify-between gap-4 animate-filter-card"
+                className="flex flex-col md:flex-row md:items-start justify-between gap-5 animate-filter-card"
               >
                 <div className="space-y-1.5 max-w-2xl">
-                  <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-zinc-600">
-                    <span className="px-2 py-0.5 rounded bg-zinc-950 text-white font-semibold">
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-600">
+                    <span className="px-2 py-0.5 rounded-md bg-zinc-950 text-white font-medium">
                       {activeMilestone.kind === "project" ? "Proyek" : "Pengalaman"}
                     </span>
-                    <span className="font-semibold text-zinc-800">
+                    <span className="font-medium text-zinc-800">
                       {activeMilestone.category}
                     </span>
                     <span className="text-zinc-400" aria-hidden="true">
-                      /
+                      ·
                     </span>
-                    <span>{activeMilestone.period}</span>
+                    <span className="font-mono text-[11px] tabular-nums">
+                      {activeMilestone.period}
+                    </span>
                   </div>
 
-                  <h3 className="text-base sm:text-lg font-extrabold text-zinc-950 tracking-tight">
+                  <h3 className="text-lg sm:text-xl font-bold tracking-tight text-zinc-950 pt-0.5">
                     {activeMilestone.title}
                   </h3>
-                  <p className="text-xs font-mono text-zinc-600">
+                  <p className="text-xs sm:text-sm font-medium text-zinc-600">
                     {activeMilestone.subtitle}
                   </p>
-                  <p className="text-xs sm:text-sm text-zinc-700 leading-relaxed pt-0.5">
+                  <p className="text-sm text-zinc-700 leading-relaxed pt-1">
                     {activeMilestone.summary}
                   </p>
                 </div>
@@ -828,9 +835,9 @@ export default function ActivityHeatmap() {
                     <button
                       type="button"
                       onClick={() => setModalProject(activeMilestone.projectRef!)}
-                      className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-xl bg-zinc-950 hover:bg-zinc-800 text-white text-xs font-mono font-bold transition-all active:scale-95 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 focus-visible:ring-offset-2"
+                      className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-xl bg-zinc-950 hover:bg-zinc-800 text-white text-xs font-semibold transition-all active:scale-95 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 focus-visible:ring-offset-2"
                     >
-                      <span>Lihat Detail Proyek</span>
+                      <span>Buka Detail Proyek</span>
                       <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                     </button>
                   ) : (
@@ -845,17 +852,17 @@ export default function ActivityHeatmap() {
                           );
                         }
                       }}
-                      className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-xl bg-white hover:bg-zinc-950 text-zinc-900 hover:text-white border border-zinc-200 hover:border-zinc-950 text-xs font-mono font-bold transition-all active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 focus-visible:ring-offset-2"
+                      className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-xl bg-white hover:bg-zinc-950 text-zinc-900 hover:text-white border border-zinc-200 hover:border-zinc-950 text-xs font-semibold transition-all active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 focus-visible:ring-offset-2"
                     >
-                      <span>Putar Dial Pengalaman</span>
+                      <span>Lihat di Pengalaman</span>
                       <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                     </a>
                   )}
                 </div>
               </div>
 
-              {/* Click-Only 44px Milestone Buttons (zero hover jumping; clicking sweeps the duration wave on the calendar!) */}
-              <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-zinc-200/70">
+              {/* Clean Un-Truncated Click Buttons (font-sans text, font-mono index only) */}
+              <div className="flex flex-wrap items-center gap-2 pt-4 border-t border-zinc-200/70">
                 {yearMilestones.map((m, idx) => {
                   const isSelected = m.id === activeMilestone.id;
                   const isSpotlit = m.id === spotlightId;
@@ -865,24 +872,22 @@ export default function ActivityHeatmap() {
                       type="button"
                       onClick={() => handleSelectAndSweep(m, true)}
                       aria-pressed={isSpotlit}
-                      className={`min-h-[44px] px-3 py-2 rounded-xl border text-xs font-mono transition-all duration-150 cursor-pointer active:scale-95 inline-flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 focus-visible:ring-offset-2 ${
+                      className={`min-h-[44px] px-3.5 py-2 rounded-xl border text-xs transition-all duration-150 cursor-pointer active:scale-95 inline-flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 focus-visible:ring-offset-2 ${
                         isSpotlit
-                          ? "bg-zinc-950 text-white border-zinc-950 font-semibold shadow-sm"
+                          ? "bg-zinc-950 text-white border-zinc-950 shadow-sm"
                           : isSelected
-                            ? "bg-zinc-900 text-white border-zinc-900 font-semibold"
-                            : "bg-white text-zinc-700 border-zinc-200 hover:border-zinc-400 hover:text-zinc-950"
+                            ? "bg-zinc-900 text-white border-zinc-900"
+                            : "bg-white text-zinc-800 border-zinc-200 hover:border-zinc-400 hover:text-zinc-950"
                       }`}
                     >
                       <span
-                        className={
-                          isSpotlit || isSelected
-                            ? "text-amber-400 tabular-nums"
-                            : "text-zinc-500 tabular-nums"
-                        }
+                        className={`font-mono text-[11px] tabular-nums ${
+                          isSpotlit || isSelected ? "text-amber-400" : "text-zinc-500"
+                        }`}
                       >
                         {String(idx + 1).padStart(2, "0")}
                       </span>
-                      <span className="font-sans font-semibold">{m.shortTitle}</span>
+                      <span className="font-medium">{m.shortTitle}</span>
                     </button>
                   );
                 })}
