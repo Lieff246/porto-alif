@@ -24,8 +24,8 @@ export default function Home() {
       <main className="flex-1">
         <Hero />
         <ProjectsSection />
-        <ActivityHeatmap />
         <ExperienceSection />
+        <ActivityHeatmap />
         <TechStack />
         <ContactSection />
       </main>

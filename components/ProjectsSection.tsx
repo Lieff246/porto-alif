@@ -128,10 +128,10 @@ export default function ProjectsSection() {
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-zinc-200 pb-6 mb-8">
           <div>
-            <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-zinc-950">
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-zinc-950">
               Proyek &amp; Karya Pilihan
             </h2>
-            <p className="text-zinc-600 text-xs sm:text-sm mt-1.5 max-w-2xl leading-relaxed">
+            <p className="text-zinc-600 text-sm sm:text-[15px] mt-2 max-w-2xl leading-relaxed">
               Kumpulan proyek nyata dari magang kedinasan, perkuliahan, kompetisi nasional LIDM, hingga eksplorasi mandiri. Beralih antara tampilan galeri kartu atau daftar indeks ringkas.
             </p>
           </div>
@@ -146,7 +146,7 @@ export default function ProjectsSection() {
               type="button"
               onClick={() => setViewMode("grid")}
               aria-pressed={viewMode === "grid"}
-              className={`min-h-[44px] inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-mono font-semibold transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 ${
+              className={`min-h-[44px] inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 ${
                 viewMode === "grid"
                   ? "bg-zinc-950 text-white shadow-xs"
                   : "text-zinc-700 hover:text-zinc-950"
@@ -159,7 +159,7 @@ export default function ProjectsSection() {
               type="button"
               onClick={() => setViewMode("index")}
               aria-pressed={viewMode === "index"}
-              className={`min-h-[44px] inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-mono font-semibold transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 ${
+              className={`min-h-[44px] inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 ${
                 viewMode === "index"
                   ? "bg-zinc-950 text-white shadow-xs"
                   : "text-zinc-700 hover:text-zinc-950"
@@ -191,7 +191,7 @@ export default function ProjectsSection() {
                 }}
                 aria-selected={isActive}
                 role="tab"
-                className={`whitespace-nowrap min-h-[44px] inline-flex items-center gap-2 px-4 py-2 rounded-xl border font-mono text-xs font-semibold transition-all duration-150 cursor-pointer active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 focus-visible:ring-offset-2 ${
+                className={`whitespace-nowrap min-h-[44px] inline-flex items-center gap-2 px-4 py-2 rounded-xl border text-xs font-semibold transition-all duration-150 cursor-pointer active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 focus-visible:ring-offset-2 ${
                   isActive
                     ? "bg-zinc-950 text-white border-zinc-950"
                     : "bg-white text-zinc-700 hover:text-zinc-950 hover:border-zinc-400 border-zinc-200/90"
@@ -212,15 +212,15 @@ export default function ProjectsSection() {
 
         {/* Subtitle Status */}
         <div className="flex flex-wrap items-center justify-between gap-2 mb-6">
-          <h3 className="text-sm font-mono font-bold text-zinc-900 tracking-tight flex items-center gap-2">
+          <h3 className="text-sm font-bold text-zinc-900 tracking-tight flex items-center gap-2">
             <span>{activeCategory.tabLabel}</span>
-            <span className="text-xs font-normal text-zinc-600 tabular-nums">
-              ({filteredProjects.length} proyek)
+            <span className="text-xs font-mono font-normal text-zinc-600 tabular-nums">
+              ({filteredProjects.length})
             </span>
           </h3>
-          <span className="text-xs font-mono text-zinc-600 hidden sm:inline">
+          <span className="text-xs text-zinc-600 hidden sm:inline">
             {viewMode === "index"
-              ? "Arahkan kursor untuk pratinjau, klik baris untuk dokumentasi lengkap"
+              ? "Arahkan kursor untuk pratinjau, klik baris untuk detail lengkap"
               : "Klik kartu untuk membaca dokumentasi dan detail teknis"}
           </span>
         </div>
@@ -234,7 +234,7 @@ export default function ProjectsSection() {
             <button
               type="button"
               onClick={() => setActiveCategoryId("all")}
-              className="min-h-[44px] px-4 py-2 rounded-xl bg-zinc-950 text-white text-xs font-mono font-semibold cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 focus-visible:ring-offset-2"
+              className="min-h-[44px] px-4 py-2 rounded-xl bg-zinc-950 text-white text-xs font-semibold cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 focus-visible:ring-offset-2"
             >
               Tampilkan Semua Proyek
             </button>
@@ -268,7 +268,7 @@ export default function ProjectsSection() {
             className="relative rounded-2xl border border-zinc-200/90 bg-white overflow-hidden animate-filter-card"
           >
             {/* Table Column Header (desktop) */}
-            <div className="hidden md:grid md:grid-cols-[52px_minmax(0,1.6fr)_110px_minmax(0,1fr)_130px_138px] gap-4 px-6 py-3 border-b border-zinc-200 bg-zinc-50/70 text-[11px] font-mono uppercase text-zinc-600 font-semibold">
+            <div className="hidden md:grid md:grid-cols-[52px_minmax(0,1.6fr)_110px_minmax(0,1fr)_130px_138px] gap-4 px-6 py-3 border-b border-zinc-200 bg-zinc-50/70 text-xs font-medium text-zinc-600">
               <span>No</span>
               <span>Proyek</span>
               <span>Kategori</span>
@@ -317,10 +317,10 @@ export default function ProjectsSection() {
 
                     {/* Category */}
                     <div className="flex items-center gap-2 md:block">
-                      <span className="inline-block text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-md bg-zinc-100 text-zinc-800">
+                      <span className="inline-block text-xs font-medium px-2.5 py-0.5 rounded-md bg-zinc-100 text-zinc-800">
                         {project.category}
                       </span>
-                      <span className="md:hidden text-xs font-mono text-zinc-600">
+                      <span className="md:hidden text-xs font-mono text-zinc-600 tabular-nums">
                         {project.period}
                       </span>
                     </div>
@@ -408,11 +408,11 @@ export default function ProjectsSection() {
                     }
                   />
                 </div>
-                <div className="px-3 py-2 bg-zinc-950 text-white flex items-center justify-between gap-2 text-[10px] font-mono">
+                <div className="px-3 py-2 bg-zinc-950 text-white flex items-center justify-between gap-2 text-[11px]">
                   <span className="truncate font-semibold">
                     {hoveredProject.title.split(":")[0]}
                   </span>
-                  <span className="text-amber-400 shrink-0">
+                  <span className="text-amber-400 font-mono text-[10px] tabular-nums shrink-0">
                     {hoveredProject.period}
                   </span>
                 </div>

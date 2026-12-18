@@ -375,7 +375,7 @@ export default function Hero() {
                 heroReady ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"
               }`}
             >
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-zinc-950 leading-[1.08]">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-[-0.03em] text-zinc-950 leading-[1.08]">
                 Alif Apriansyah.
               </h1>
 
@@ -477,7 +477,7 @@ export default function Hero() {
                   {copiedEmail && (
                     <div
                       role="status"
-                      className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2.5 py-1 bg-zinc-950 text-white text-[11px] font-mono font-medium rounded-md shadow-md whitespace-nowrap z-50 pointer-events-none"
+                      className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2.5 py-1 bg-zinc-950 text-white text-xs font-medium rounded-md shadow-md whitespace-nowrap z-50 pointer-events-none"
                     >
                       Email tersalin
                     </div>
@@ -586,13 +586,13 @@ export default function Hero() {
                 {/* Card Body */}
                 <div className="w-full -mt-1.5 group relative rounded-2xl overflow-hidden border border-zinc-200/90 bg-white shadow-lg shadow-zinc-900/10">
                   <div className="pt-3 pb-2.5 px-4 bg-zinc-50 border-b border-zinc-100 relative">
-                    <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[10px] font-mono text-zinc-600 font-medium">
+                    <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[11px] text-zinc-600 font-medium">
                       Informatika
                     </span>
                     <div className="flex items-center justify-center">
                       <div className="w-9 h-2 rounded-full bg-zinc-200 border border-zinc-300 shadow-inner" />
                     </div>
-                    <span className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[10px] font-mono text-zinc-600 font-medium tracking-wider">
+                    <span className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[10px] font-mono text-zinc-600 font-medium tabular-nums">
                       Untad 2024
                     </span>
                   </div>
@@ -608,7 +608,7 @@ export default function Hero() {
                       priority
                       fetchPriority="high"
                     />
-                    <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between text-white text-[10px] font-mono pointer-events-none">
+                    <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between text-white text-[11px] font-medium pointer-events-none">
                       <span className="bg-zinc-950/75 px-2 py-0.5 rounded border border-white/15">
                         Tadulako Univ
                       </span>
@@ -619,20 +619,20 @@ export default function Hero() {
                   <div className="p-3.5 bg-white border-t border-zinc-100">
                     <div className="flex items-start justify-between gap-2.5">
                       <div className="min-h-[46px] flex-1">
-                        <p className="text-sm font-black text-zinc-950 tracking-tight leading-snug">
+                        <p className="text-sm font-bold text-zinc-950 tracking-tight leading-snug">
                           {personalInfo.name}
                         </p>
-                        <div className="text-[11px] font-mono mt-0.5 leading-snug">
+                        <div className="text-[11px] mt-0.5 leading-snug">
                           <p className="text-zinc-600">{currentCardRole.title}</p>
                           <p className="text-zinc-900 font-semibold">{currentCardRole.org}</p>
                         </div>
                       </div>
 
                       <div className="text-right shrink-0">
-                        <span className="text-[10px] font-mono text-zinc-500 block uppercase font-semibold">
+                        <span className="text-[10px] text-zinc-500 block font-medium">
                           Peran
                         </span>
-                        <span className="text-xs font-bold text-zinc-950 font-mono">
+                        <span className="text-xs font-semibold text-zinc-950">
                           {currentCardRole.badge}
                         </span>
                       </div>
@@ -676,8 +676,8 @@ export default function Hero() {
                   Fokus pada rekayasa backend, arsitektur web modern, pemetaan WebGIS, serta aplikasi mobile dan AR di Universitas Tadulako.
                 </p>
               </div>
-              <p className="pt-4 text-xs font-mono text-zinc-600">
-                Palu, Sulawesi Tengah (WITA)
+              <p className="pt-4 text-xs text-zinc-600 font-medium">
+                Palu, Sulawesi Tengah · <span className="font-mono">WITA</span>
               </p>
             </div>
 
@@ -686,15 +686,15 @@ export default function Hero() {
                 href="#projects"
                 className="group p-5 hover:bg-zinc-50 transition-colors flex flex-col justify-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-zinc-950"
               >
-                <div className="flex items-center justify-between text-[11px] font-mono text-zinc-600">
-                  <span>PROYEK</span>
+                <div className="flex items-center justify-between text-xs font-medium text-zinc-600">
+                  <span>Proyek</span>
                   <ArrowUpRight
                     className="w-3.5 h-3.5 text-zinc-500 group-hover:text-zinc-950 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
                     aria-hidden="true"
                   />
                 </div>
                 <div className="mt-6">
-                  <p className="text-xl sm:text-2xl font-black text-zinc-950 tracking-tight leading-none flex items-baseline gap-1.5">
+                  <p className="text-xl sm:text-2xl font-bold text-zinc-950 tracking-tight leading-none flex items-baseline gap-1.5">
                     <OdometerNumber
                       text={String(projects.length)}
                       active={heroReady}
@@ -712,15 +712,15 @@ export default function Hero() {
                 href="#experience"
                 className="group p-5 hover:bg-zinc-50 transition-colors flex flex-col justify-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-zinc-950"
               >
-                <div className="flex items-center justify-between text-[11px] font-mono text-zinc-600">
-                  <span>PENGALAMAN</span>
+                <div className="flex items-center justify-between text-xs font-medium text-zinc-600">
+                  <span>Pengalaman</span>
                   <ArrowUpRight
                     className="w-3.5 h-3.5 text-zinc-500 group-hover:text-zinc-950 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
                     aria-hidden="true"
                   />
                 </div>
                 <div className="mt-6">
-                  <p className="text-xl sm:text-2xl font-black text-zinc-950 tracking-tight leading-none flex items-baseline gap-1.5">
+                  <p className="text-xl sm:text-2xl font-bold text-zinc-950 tracking-tight leading-none flex items-baseline gap-1.5">
                     <OdometerNumber
                       text={String(experiences.length)}
                       active={heroReady}
@@ -738,15 +738,15 @@ export default function Hero() {
                 href="#activity"
                 className="group p-5 hover:bg-zinc-50 transition-colors flex flex-col justify-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-zinc-950"
               >
-                <div className="flex items-center justify-between text-[11px] font-mono text-zinc-600">
-                  <span>REKAM JEJAK</span>
+                <div className="flex items-center justify-between text-xs font-medium text-zinc-600">
+                  <span>Rekam jejak</span>
                   <ArrowUpRight
                     className="w-3.5 h-3.5 text-zinc-500 group-hover:text-zinc-950 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
                     aria-hidden="true"
                   />
                 </div>
                 <div className="mt-6">
-                  <p className="text-xl sm:text-2xl font-black text-zinc-950 tracking-tight leading-none">
+                  <p className="text-xl sm:text-2xl font-bold text-zinc-950 tracking-tight leading-none">
                     <OdometerNumber
                       text="2024 - 2026"
                       active={heroReady}

@@ -16,8 +16,8 @@ interface PillGeometry {
 const NAV_LINKS = [
   { name: "About", id: "about", href: "#about" },
   { name: "Projects", id: "projects", href: "#projects" },
-  { name: "Activity", id: "activity", href: "#activity" },
   { name: "Experience", id: "experience", href: "#experience" },
+  { name: "Activity", id: "activity", href: "#activity" },
   { name: "Skills", id: "skills", href: "#skills" },
   { name: "Contact", id: "contact", href: "#contact" },
 ] as const;
@@ -38,6 +38,7 @@ export default function Navbar() {
   });
 
   const sentinelRef = useRef<HTMLDivElement>(null);
+  const navRef = useRef<HTMLElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
   const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
 
@@ -51,7 +52,7 @@ export default function Navbar() {
     };
   }, []);
 
-  // Measure and glide the active pill whenever activeSection changes or viewport resizes
+  // Measure and glide the active pill whenever activeSection, nav layout, or webfonts change
   useEffect(() => {
     const syncActivePill = () => {
       const geo = measurePillFor(activeSection);
@@ -62,9 +63,25 @@ export default function Navbar() {
 
     const rafId = window.requestAnimationFrame(syncActivePill);
     window.addEventListener("resize", syncActivePill, { passive: true });
+
+    let resizeObserver: ResizeObserver | null = null;
+    if (navRef.current && typeof ResizeObserver !== "undefined") {
+      resizeObserver = new ResizeObserver(syncActivePill);
+      resizeObserver.observe(navRef.current);
+    }
+
+    let cancelled = false;
+    if (typeof document !== "undefined" && document.fonts?.ready) {
+      document.fonts.ready.then(() => {
+        if (!cancelled) syncActivePill();
+      });
+    }
+
     return () => {
+      cancelled = true;
       window.cancelAnimationFrame(rafId);
       window.removeEventListener("resize", syncActivePill);
+      resizeObserver?.disconnect();
     };
   }, [activeSection, measurePillFor]);
 
@@ -87,11 +104,10 @@ export default function Navbar() {
     return () => observer.disconnect();
   }, []);
 
-  // Deterministic Scrollspy + zero-rerender 60fps hairline scroll progress bar
+  // Order-independent Scrollspy (uses real DOM vertical position) + 60fps hairline scroll progress bar
   useEffect(() => {
     if (typeof window === "undefined") return;
 
-    const sectionIds = NAV_LINKS.map((l) => l.id);
     let rafId = 0;
 
     const updateScrollState = () => {
@@ -119,13 +135,15 @@ export default function Navbar() {
 
       const anchorY = Math.min(windowHeight * 0.35, 280);
       let current = "about";
+      let bestTop = -Infinity;
 
-      for (const id of sectionIds) {
-        const el = document.getElementById(id);
+      for (const link of NAV_LINKS) {
+        const el = document.getElementById(link.id);
         if (!el) continue;
         const rect = el.getBoundingClientRect();
-        if (rect.top <= anchorY) {
-          current = id;
+        if (rect.top <= anchorY && rect.top > bestTop) {
+          bestTop = rect.top;
+          current = link.id;
         }
       }
 
@@ -177,16 +195,17 @@ export default function Navbar() {
           {/* Brand */}
           <Link
             href="/"
-            className="flex items-center gap-2 text-zinc-950 font-mono font-bold tracking-tight text-sm sm:text-base group rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 focus-visible:ring-offset-2"
+            className="flex items-center gap-1.5 text-zinc-950 font-bold tracking-[-0.02em] text-sm sm:text-base group rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 focus-visible:ring-offset-2"
           >
             <span>alif</span>
-            <span className="text-zinc-600 group-hover:text-zinc-950 transition-colors">
+            <span className="text-zinc-600 font-medium group-hover:text-zinc-950 transition-colors">
               apriansyah
             </span>
           </Link>
 
           {/* Desktop Nav: Sliding Active Pill + Glide Hover Indicator (merges cleanly into bar when scrolled) */}
           <nav
+            ref={navRef}
             aria-label="Navigasi utama"
             onMouseLeave={() =>
               setHoverPill((prev) => ({ ...prev, visible: false }))
@@ -238,7 +257,7 @@ export default function Navbar() {
                     if (geo) setHoverPill(geo);
                   }}
                   aria-current={isActive ? "location" : undefined}
-                  className={`relative z-10 text-xs font-mono font-semibold px-3.5 py-1.5 rounded-full transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 focus-visible:ring-offset-1 ${
+                  className={`relative z-10 text-xs font-semibold px-3.5 py-1.5 rounded-full transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 focus-visible:ring-offset-1 ${
                     isActive
                       ? "text-white"
                       : "text-zinc-700 hover:text-zinc-950"
@@ -338,7 +357,7 @@ export default function Navbar() {
                       setMobileMenuOpen(false);
                     }}
                     aria-current={isActive ? "location" : undefined}
-                    className={`min-h-[44px] flex items-center justify-between text-xs font-mono font-semibold px-3.5 py-2 rounded-xl transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 ${
+                    className={`min-h-[44px] flex items-center justify-between text-sm font-semibold px-3.5 py-2 rounded-xl transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 ${
                       isActive
                         ? "bg-zinc-950 text-white"
                         : "text-zinc-700 hover:text-zinc-950 hover:bg-zinc-100"

@@ -292,16 +292,17 @@ export default function TechStack() {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-zinc-200 pb-6 mb-8">
           <div>
-            <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-zinc-950">
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-zinc-950">
               Teknologi &amp; Bukti Penerapan
             </h2>
-            <p className="text-zinc-600 text-xs sm:text-sm mt-1.5 max-w-2xl leading-relaxed">
+            <p className="text-zinc-600 text-sm sm:text-[15px] mt-2 max-w-2xl leading-relaxed">
               Pilih teknologi di bawah untuk melihat langsung di proyek mana saja perangkat tersebut saya gunakan, lalu buka detailnya dalam satu klik.
             </p>
           </div>
 
-          <span className="font-mono text-xs text-zinc-600 self-start md:self-auto tabular-nums">
-            {SKILLS.length} Teknologi · {projects.length} Proyek Terhubung
+          <span className="text-xs text-zinc-600 self-start md:self-auto">
+            <span className="font-mono font-semibold text-zinc-900 tabular-nums">{SKILLS.length}</span> teknologi ·{" "}
+            <span className="font-mono font-semibold text-zinc-900 tabular-nums">{projects.length}</span> proyek terhubung
           </span>
         </div>
 
@@ -320,7 +321,7 @@ export default function TechStack() {
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => handleDomainChange(tab.id)}
-                className={`whitespace-nowrap min-h-[44px] px-4 py-2 rounded-xl border font-mono text-xs font-semibold transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 focus-visible:ring-offset-2 ${
+                className={`whitespace-nowrap min-h-[44px] px-4 py-2 rounded-xl border text-xs font-semibold transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 focus-visible:ring-offset-2 ${
                   isActive
                     ? "bg-zinc-950 text-white border-zinc-950"
                     : "bg-white text-zinc-700 border-zinc-200 hover:border-zinc-400 hover:text-zinc-950"
@@ -384,7 +385,7 @@ export default function TechStack() {
                         {skill.name}
                       </span>
                       <span
-                        className={`block text-[10px] font-mono leading-tight mt-0.5 truncate ${
+                        className={`block text-[11px] leading-tight mt-0.5 truncate ${
                           isSelected ? "text-zinc-300" : "text-zinc-600"
                         }`}
                       >
@@ -434,17 +435,17 @@ export default function TechStack() {
                     </span>
                   )}
                   <div className="min-w-0">
-                    <h3 className="text-lg font-black text-zinc-950 tracking-tight truncate">
+                    <h3 className="text-lg font-bold text-zinc-950 tracking-tight truncate">
                       {activeSkill.name}
                     </h3>
-                    <p className="text-xs font-mono text-zinc-600">
+                    <p className="text-xs text-zinc-600">
                       {activeSkill.domainLabel} · {activeSkill.role}
                     </p>
                   </div>
                 </div>
 
-                <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-white border border-zinc-200 text-zinc-900 shrink-0 tabular-nums">
-                  {matchedProjects.length} proyek
+                <span className="text-xs font-medium px-2.5 py-1 rounded-lg bg-white border border-zinc-200 text-zinc-900 shrink-0">
+                  <span className="font-mono font-semibold tabular-nums">{matchedProjects.length}</span> proyek
                 </span>
               </div>
 
@@ -454,8 +455,8 @@ export default function TechStack() {
 
               {/* Real Matched Projects List */}
               <div className="mt-5 pt-4 border-t border-zinc-200/80">
-                <p className="text-[11px] font-mono uppercase tracking-wider text-zinc-600 font-semibold mb-3">
-                  Dipakai di Proyek Nyata
+                <p className="text-xs font-semibold text-zinc-600 mb-3">
+                  Dipakai di proyek nyata
                 </p>
 
                 {matchedProjects.length > 0 ? (
@@ -471,8 +472,8 @@ export default function TechStack() {
                           <span className="block text-xs font-bold text-zinc-950 group-hover:text-white leading-snug truncate transition-colors">
                             {project.title}
                           </span>
-                          <span className="block text-[11px] font-mono text-zinc-600 group-hover:text-zinc-300 mt-0.5 transition-colors">
-                            {project.category} · {project.period}
+                          <span className="block text-[11px] text-zinc-600 group-hover:text-zinc-300 mt-0.5 transition-colors">
+                            {project.category} · <span className="font-mono tabular-nums">{project.period}</span>
                           </span>
                         </div>
                         <ArrowUpRight
@@ -494,7 +495,7 @@ export default function TechStack() {
 
         {/* Quiet Flat Workflow Strip (no nested borders) */}
         <div className="mt-8 pt-6 border-t border-zinc-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <p className="text-xs font-mono text-zinc-600">
+          <p className="text-xs font-medium text-zinc-600">
             Alat kerja harian di seluruh repositori
           </p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
@@ -510,7 +511,7 @@ export default function TechStack() {
                   className="w-3.5 h-3.5 object-contain shrink-0"
                 />
                 <span className="font-semibold text-zinc-900">{tool.name}</span>
-                <span className="text-zinc-500 font-mono text-[11px] hidden sm:inline">
+                <span className="text-zinc-500 text-xs hidden sm:inline">
                   {tool.role}
                 </span>
               </div>

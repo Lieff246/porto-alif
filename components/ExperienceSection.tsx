@@ -329,7 +329,7 @@ export default function ExperienceSection() {
         className="py-20 sm:py-28 border-t border-zinc-200/90 bg-zinc-50/70"
       >
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-zinc-950">
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-zinc-950">
             Pengalaman &amp; Kontribusi
           </h2>
           <p className="text-sm text-zinc-600 mt-3">
@@ -353,10 +353,10 @@ export default function ExperienceSection() {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-zinc-200 pb-6 mb-8 sm:mb-10">
           <div>
-            <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-zinc-950">
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-zinc-950">
               Pengalaman &amp; Kontribusi
             </h2>
-            <p className="text-zinc-600 text-xs sm:text-sm mt-1.5 max-w-2xl leading-relaxed">
+            <p className="text-zinc-600 text-sm sm:text-[15px] mt-2 max-w-2xl leading-relaxed">
               Seluruh {count} rekam jejak tampil langsung pada dial radial di samping. Geser atau klik skala dial untuk berpindah antar periode.
             </p>
           </div>
@@ -590,18 +590,18 @@ export default function ExperienceSection() {
                             : "bg-white text-zinc-800 border-transparent hover:bg-zinc-50 hover:border-zinc-200"
                         }`}
                       >
-                        <div className="flex items-center justify-between gap-2 text-[11px] font-mono">
+                        <div className="flex items-center justify-between gap-2 text-[11px]">
                           <span
-                            className={`truncate ${
+                            className={`font-mono tabular-nums truncate ${
                               isSelected
-                                ? "text-amber-400 font-semibold"
+                                ? "text-amber-400 font-medium"
                                 : "text-zinc-500 group-hover:text-zinc-700"
                             }`}
                           >
                             {String(idx + 1).padStart(2, "0")} · {exp.period}
                           </span>
                           <span
-                            className={`text-[10px] shrink-0 ${
+                            className={`text-[11px] font-medium shrink-0 ${
                               isSelected ? "text-zinc-300" : "text-zinc-500"
                             }`}
                           >
@@ -622,9 +622,11 @@ export default function ExperienceSection() {
               </div>
 
               {/* Footer hint inside dial */}
-              <div className="mt-4 pt-3 mx-2 border-t border-zinc-100 flex items-center justify-between text-[11px] font-mono text-zinc-600">
+              <div className="mt-4 pt-3 mx-2 border-t border-zinc-100 flex items-center justify-between text-xs text-zinc-600">
                 <span>Geser dial atau klik item</span>
-                <span>Panah ↑ / ↓</span>
+                <span>
+                  Panah <span className="font-mono text-[11px]">↑ / ↓</span>
+                </span>
               </div>
             </div>
           </div>
@@ -680,20 +682,20 @@ export default function ExperienceSection() {
 
               {/* Narrative, Achievements & Tags */}
               <div className="p-6 sm:p-8">
-                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-xs font-mono text-zinc-600 mb-3">
-                  <span className="px-2 py-0.5 rounded bg-zinc-950 text-white font-semibold">
+                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-xs text-zinc-600 mb-3">
+                  <span className="px-2 py-0.5 rounded bg-zinc-950 text-white font-mono text-[11px] font-medium tabular-nums">
                     {activeExp.period}
                   </span>
-                  <span className="font-sans font-semibold text-zinc-800">
+                  <span className="font-semibold text-zinc-800">
                     {activeExp.organization}
                   </span>
-                  <span className="text-zinc-300" aria-hidden="true">
-                    /
+                  <span className="text-zinc-400" aria-hidden="true">
+                    ·
                   </span>
-                  <span className="text-zinc-600">{activeExp.category}</span>
+                  <span className="text-zinc-600 font-medium">{activeExp.category}</span>
                 </div>
 
-                <h3 className="text-2xl sm:text-3xl font-extrabold text-zinc-950 tracking-tight leading-snug">
+                <h3 className="text-2xl sm:text-3xl font-bold text-zinc-950 tracking-[-0.02em] leading-snug">
                   {activeExp.role}
                 </h3>
 
@@ -729,7 +731,7 @@ export default function ExperienceSection() {
                       </span>
                     ))}
                   </div>
-                  <span className="text-xs font-mono text-zinc-600">
+                  <span className="text-xs font-medium text-zinc-600">
                     {activeExp.badge}
                   </span>
                 </div>

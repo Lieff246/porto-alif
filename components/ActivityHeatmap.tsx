@@ -665,10 +665,17 @@ export default function ActivityHeatmap() {
                           : false;
                         const isDimmed = Boolean(spotlightMilestone && !inSpotlightSpan);
 
-                        const sweepDelayMs =
-                          inSpotlightSpan && spotlightBounds
-                            ? Math.min((cell.w - spotlightBounds.minW) * 16, 420)
-                            : 0;
+                        let sweepDelayMs = 0;
+                        if (inSpotlightSpan && spotlightBounds) {
+                          const spanWeeks = Math.max(
+                            spotlightBounds.maxW - spotlightBounds.minW,
+                            1
+                          );
+                          const totalSweepMs = Math.min(spanWeeks * 18, 620);
+                          const progress =
+                            (cell.w - spotlightBounds.minW) / spanWeeks;
+                          sweepDelayMs = Math.round(progress * totalSweepMs);
+                        }
 
                         if (hasMilestone && cell.milestone) {
                           return (
