@@ -222,7 +222,7 @@ const SKILLS: SkillEntry[] = [
     role: "Augmented Reality (C#)",
     domain: "ai-ar",
     domainLabel: "AI, Vision & AR",
-    monogram: "U6",
+    icon: "/icons/unity.svg",
     matchTokens: ["unity", "vuforia", "augmented reality"],
     usageNote:
       "Pengembangan aplikasi AR Android dengan image target cetak, diorama 3D, animasi maskot, dan build APK ARM64.",
